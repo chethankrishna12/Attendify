@@ -5,8 +5,6 @@ import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
 
 import com.chetu.Attendify.entity.Student;
 import com.chetu.Attendify.repo.StudentRepository;
@@ -17,7 +15,7 @@ public class StudentService {
 	@Autowired
 	StudentRepository studentrepo;
 
-	public Student save(@RequestBody Student s) {
+	public Student save(Student s) {
 		return studentrepo.save(s);
 	}
 
@@ -25,7 +23,7 @@ public class StudentService {
 		return studentrepo.findAll();
 	}
 
-	public Student findById(@PathVariable Long id) {
+	public Student findById(Long id) {
 		Optional<Student> s = studentrepo.findById(id);
 
 		if (s.isPresent()) {
@@ -34,7 +32,7 @@ public class StudentService {
 		throw new RuntimeException("Student with id:" + id + " Not found");
 	}
 
-	public Student update(@PathVariable Long id, @RequestBody Student s) {
+	public Student update(Long id, Student s) {
 		Optional<Student> exist = studentrepo.findById(id);
 		if (exist.isPresent()) {
 			Student std = exist.get();
@@ -60,13 +58,15 @@ public class StudentService {
 		studentrepo.deleteAll();
 	}
 
-	public Student deleteById(@PathVariable Long id) {
+	public void deleteById(Long id) {
 		Optional<Student> s = studentrepo.findById(id);
 
 		if (s.isPresent()) {
 			studentrepo.deleteById(id);
+		} else {
+			throw new RuntimeException("Student with id:" + id + " Not found");
 		}
-		throw new RuntimeException("Student with id:" + id + " Not found");
+
 	}
 
 }
